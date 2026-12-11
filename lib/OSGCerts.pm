@@ -226,7 +226,7 @@ sub wget {
     chomp(my $cwd = `pwd`);
     chdir($working_dir);
 
-    my $wget_ret = system("wget $url -o $working_dir/wget.out");
+    my $wget_ret = system("wget --timeout=300 $url -o $working_dir/wget.out");
 
     if(!$no_logging and defined($log_fh)) {
         my @get_out = slurp("$working_dir/wget.out");
